@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#060B18" />
+  <title>BLINDSPOT — Predictive Productivity Command Center | Team Pairadox</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand-group">
+        <div class="brand-logo" aria-hidden="true">
+          <span class="radar-ring"></span>
+          <span class="radar-core"></span>
+        </div>
+        <div>
+          <div class="brand-title-row">
+            <span class="brand-name">BLINDSPOT</span>
+            <span class="team-pill">TEAM PAIRADOX</span>
+          </div>
+          <p class="brand-tagline">See what others overlook.</p>
+        </div>
+      </div>
+
+      <div class="topbar-controls">
+        <div class="edge-ai-badge" title="Privacy-conscious local task classification & deterministic deadline checks">
+          <span class="pulse-dot"></span>
+          <span>On-Device AI Active</span>
+        </div>
+
+        <div class="persona-switch" role="group" aria-label="Demo scenario preset">
+          <button class="persona-btn active" data-persona="student">Student Demo</button>
+          <button class="persona-btn" data-persona="freelancer">Freelancer</button>
+        </div>
+
+        <button id="notifToggleBtn" class="icon-btn" aria-label="Smart Notifications">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+          </svg>
+          <span id="notifCount" class="notif-badge">3</span>
+        </button>
+
+        <button id="resetDemoBtn" class="ghost-btn" title="Reset Demo State">Reset</button>
+      </div>
+    </header>
+
+    <!-- Desktop + Mobile Navigation -->
+    <nav class="main-nav" aria-label="Primary sections">
+      <button class="nav-tab active" data-view="dashboard">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/>
+          <rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/>
+        </svg>
+        <span>Command Center</span>
+      </button>
+
+      <button class="nav-tab" data-view="graph">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="6" cy="6" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="12" cy="18" r="3"/>
+          <path d="M8.5 7.5 11 15.5"/><path d="M15.5 7.5 13 15.5"/><path d="M9 6h6"/>
+        </svg>
+        <span>Dependency Graph</span>
+      </button>
+
+      <button class="nav-tab nav-tab-chaos" data-view="chaos">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+        </svg>
+        <span>CHAOS MODE</span>
+        <span class="live-chip">SIMULATE</span>
+      </button>
+
+      <button class="nav-tab" data-view="capture">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 5v14M5 12h14"/>
+        </svg>
+        <span>Smart Capture</span>
+      </button>
+    </nav>
+
+    <!-- Main Content Views -->
+    <main class="main-content">
+      <!-- ==================== VIEW 1: DASHBOARD ==================== -->
+      <section id="view-dashboard" class="view active">
+        <!-- Hero KPI Strip -->
+        <div class="kpi-grid">
+          <article class="kpi-card">
+            <div class="kpi-header">
+              <span class="kpi-label">Predicted Conflict Risk</span>
+              <span class="tag tag-est">AI Estimate</span>
+            </div>
+            <div class="kpi-value-row">
+              <span id="kpiRiskScore" class="kpi-value text-amber">48%</span>
+              <span id="kpiRiskStatus" class="kpi-delta">Moderate Crunch</span>
+            </div>
+            <div class="progress-track">
+              <div id="kpiRiskBar" class="progress-fill fill-amber" style="width: 48%"></div>
+            </div>
+            <p id="kpiRiskExplain" class="kpi-sub">Shared concepts between Wed assignment &amp; Thu exam tighten buffer.</p>
+          </article>
+
+          <article class="kpi-card">
+            <div class="kpi-header">
+              <span class="kpi-label">Workload vs. Capacity</span>
+              <span class="tag tag-hard">Deterministic</span>
+            </div>
+            <div class="kpi-value-row">
+              <span id="kpiWorkloadHours" class="kpi-value">19.5h</span>
+              <span id="kpiCapacityRatio" class="kpi-delta">/ 24h window</span>
+            </div>
+            <div class="availability-inline">
+              <label for="dailyCapacityRange">Daily Focus Availability: <strong id="dailyCapacityVal">6h/day</strong></label>
+              <input id="dailyCapacityRange" type="range" min="3" max="10" step="0.5" value="6" />
+            </div>
+          </article>
+
+          <article class="kpi-card">
+            <div class="kpi-header">
+              <span class="kpi-label">Critical Bottlenecks</span>
+              <span class="tag tag-cyan">DAG Analysis</span>
+            </div>
+            <div class="kpi-value-row">
+              <span id="kpiBottleneckCount" class="kpi-value text-cyan">2</span>
+              <span class="kpi-delta">Downstream chains</span>
+            </div>
+            <p id="kpiTopBottleneck" class="kpi-sub">Top chain: Algorithms Assignment → Exam Prep</p>
+          </article>
+
+          <article class="kpi-card kpi-card-chaos">
+            <div class="kpi-header">
+              <span class="kpi-label">Resilience Simulator</span>
+              <span class="tag tag-chaos">Signature</span>
+            </div>
+            <p class="chaos-cta-text">What if an urgent deadline drops right now?</p>
+            <button id="launchChaosFromDash" class="btn btn-chaos btn-full">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+              </svg>
+              Launch CHAOS MODE
+            </button>
+          </article>
+        </div>
+
+        <!-- Quick Capture Bar -->
+        <div class="quick-actions-bar">
+          <span class="quick-label">Quick Smart Capture:</span>
+          <button class="quick-pill" data-capture-mode="camera">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+              <circle cx="12" cy="13" r="4"/>
+            </svg>
+            Scan Sheet
+          </button>
+          <button class="quick-pill" data-capture-mode="voice">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+              <path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/>
+            </svg>
+            Speak Task
+          </button>
+          <button class="quick-pill" data-capture-mode="doc">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <polyline points="14 2 14 8 20 8"/>
+            </svg>
+            Upload PDF/Doc
+          </button>
+          <button class="quick-pill" data-capture-mode="manual">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+            </svg>
+            Manual Entry
+          </button>
+        </div>
+
+        <!-- Two-Column Dashboard Body -->
+        <div class="dashboard-grid">
+          <!-- Left: Tasks & Adaptive Schedule -->
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <h2>Adaptive Schedule &amp; Commitments</h2>
+                <p class="panel-sub">Ordered by dependency topology, hard deadlines, and risk exposure</p>
+              </div>
+              <div class="legend-pills">
+                <span class="legend-item"><i class="dot dot-safe"></i>On Track</span>
+                <span class="legend-item"><i class="dot dot-amber"></i>Tight Buffer</span>
+                <span class="legend-item"><i class="dot dot-danger"></i>At Risk</span>
+              </div>
+            </div>
+            <div id="taskListContainer" class="task-list"></div>
+          </div>
+
+          <!-- Right: Predictive Blindspot Insights & Workload Chart -->
+          <div class="stack-col">
+            <div class="panel">
+              <div class="panel-header">
+                <div>
+                  <h2>Predictive Blindspots</h2>
+                  <p class="panel-sub">Explainable risk signals (distinct from fixed deadlines)</p>
+                </div>
+                <span class="tag tag-est">Live Engine</span>
+              </div>
+              <div id="insightsContainer" class="insights-list"></div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-header">
+                <div>
+                  <h2>4-Day Workload Forecast</h2>
+                  <p class="panel-sub">Scheduled effort vs. your daily capacity line</p>
+                </div>
+              </div>
+              <div id="workloadChart" class="workload-chart"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 2: DEPENDENCY GRAPH ==================== -->
+      <section id="view-graph" class="view">
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>Task Dependency &amp; Bottleneck Graph</h2>
+              <p class="panel-sub">Click any node to inspect upstream prerequisites and downstream ripple risk</p>
+            </div>
+            <div class="legend-pills">
+              <span class="legend-item"><i class="dot dot-safe"></i>Safe</span>
+              <span class="legend-item"><i class="dot dot-amber"></i>Tight</span>
+              <span class="legend-item"><i class="dot dot-danger"></i>Bottleneck / At Risk</span>
+            </div>
+          </div>
+
+          <div class="graph-layout">
+            <div class="graph-canvas-wrap">
+              <svg id="dependencySvg" class="dependency-svg" viewBox="0 0 860 440" role="img" aria-label="Task dependency graph"></svg>
+            </div>
+
+            <aside id="nodeInspector" class="node-inspector">
+              <h3>Node Inspector</h3>
+              <p class="panel-sub">Select a node on the graph to trace hidden dependencies.</p>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 3: CHAOS MODE ==================== -->
+      <section id="view-chaos" class="view">
+        <div class="chaos-hero">
+          <div class="chaos-hero-text">
+            <div class="chaos-eyebrow">
+              <span class="pulse-dot dot-danger-pulse"></span>
+              SIGNATURE ENGINE — REAL-TIME DISRUPTION SIMULATOR
+            </div>
+            <h2>CHAOS MODE: Introduce a surprise. Watch your plan adapt.</h2>
+            <p>
+              Test how an unexpected assignment, moved deadline, or sudden meeting ripples through dependencies—and let BLINDSPOT compute an explainable recovery plan.
+            </p>
+          </div>
+          <div class="chaos-hero-badge">
+            <span>Demo Highlight</span>
+            <strong>Before vs. After Diff</strong>
+          </div>
+        </div>
+
+        <div class="chaos-layout">
+          <!-- Disruption Injection Controls -->
+          <div class="panel chaos-control-panel">
+            <div class="panel-header">
+              <div>
+                <h3>1. Inject Disruption</h3>
+                <p class="panel-sub">Pick a realistic scenario or create a custom surprise</p>
+              </div>
+            </div>
+
+            <div class="preset-grid">
+              <button class="chaos-preset active" data-preset="urgent_assignment">
+                <span class="preset-type">Urgent Task</span>
+                <strong>Surprise Lab Assignment Drops</strong>
+                <small>Due Tomorrow 2:00 PM • 3.5h • High Priority</small>
+              </button>
+
+              <button class="chaos-preset" data-preset="deadline_moved">
+                <span class="preset-type">Deadline Shift</span>
+                <strong>Team Project Moved 24h Earlier</strong>
+                <small>Friday 5 PM → Thursday 5 PM • Clashes with Exam</small>
+              </button>
+
+              <button class="chaos-preset" data-preset="surprise_meeting">
+                <span class="preset-type">Calendar Shock</span>
+                <strong>Unexpected 2.5h Review Meeting</strong>
+                <small>Inserted Tomorrow 10:00 AM • Cuts Deep Work</small>
+              </button>
+
+              <button class="chaos-preset" data-preset="task_overrun">
+                <span class="preset-type">Overrun</span>
+                <strong>Algorithms Assignment Takes +3h</strong>
+                <small>Scope creep pushes completion past midnight</small>
+              </button>
+            </div>
+
+            <div class="custom-chaos-box">
+              <h4>Or Customize Disruption</h4>
+              <div class="form-grid">
+                <label>
+                  Event Title
+                  <input id="chaosTitleInput" type="text" value="Urgent Systems Lab Report" />
+                </label>
+                <label>
+                  Disruption Type
+                  <select id="chaosTypeInput">
+                    <option value="new_urgent">New Urgent Task</option>
+                    <option value="deadline_moved">Deadline Pulled Forward</option>
+                    <option value="meeting">Unexpected Meeting</option>
+                    <option value="overrun">Existing Task Overrun</option>
+                  </select>
+                </label>
+                <label>
+                  Target Day
+                  <select id="chaosDayInput">
+                    <option value="Tomorrow">Tomorrow (Tue)</option>
+                    <option value="Today">Today (Tonight)</option>
+                    <option value="Wednesday">Wednesday</option>
+                    <option value="Thursday">Thursday</option>
+                  </select>
+                </label>
+                <label>
+                  Extra Hours Required
+                  <input id="chaosHoursInput" type="number" min="0.5" max="10" step="0.5" value="3.5" />
+                </label>
+              </div>
+              <button id="runChaosBtn" class="btn btn-chaos btn-full">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+                </svg>
+                Simulate Chaos Impact &amp; Replan
+              </button>
+            </div>
+          </div>
+
+          <!-- Simulation Output Panel -->
+          <div class="panel chaos-results-panel">
+            <div id="chaosEmptyState" class="chaos-empty">
+              <div class="chaos-orb">⚡</div>
+              <h3>Ready to Stress-Test Your Week</h3>
+              <p>Select any disruption preset on the left and click <strong>Simulate Chaos Impact &amp; Replan</strong> to see affected tasks, dependency cascades, do-nothing consequences, and the AI-optimized schedule.</p>
+            </div>
+
+            <div id="chaosLoadingState" class="chaos-loading hidden">
+              <div class="scanner-bar"></div>
+              <p id="chaosLoadingText">Running dependency DAG propagation &amp; constraint solver...</p>
+            </div>
+
+            <div id="chaosOutputState" class="chaos-output hidden">
+              <div class="chaos-summary-banner">
+                <div>
+                  <span class="tag tag-danger">DISRUPTION ANALYZED</span>
+                  <h3 id="chaosHeadline">Cascade Alert: 3 commitments impacted</h3>
+                </div>
+                <div class="risk-jump">
+                  <span>Risk Delta</span>
+                  <strong id="chaosRiskDelta">48% → 86%</strong>
+                </div>
+              </div>
+
+              <!-- 4 Core Impact Cards -->
+              <div class="impact-grid">
+                <div class="impact-card">
+                  <h4>1. Affected Tasks</h4>
+                  <ul id="chaosAffectedList" class="impact-list"></ul>
+                </div>
+
+                <div class="impact-card">
+                  <h4>2. Deadlines Now at Risk</h4>
+                  <ul id="chaosAtRiskList" class="impact-list"></ul>
+                </div>
+
+                <div class="impact-card">
+                  <h4>3. Dependency Cascade</h4>
+                  <div id="chaosCascadeFlow" class="cascade-flow"></div>
+                </div>
+
+                <div class="impact-card impact-card-warning">
+                  <h4>4. If You Do Nothing</h4>
+                  <p id="chaosDoNothingText"></p>
+                </div>
+              </div>
+
+              <!-- 5. Before vs After Comparison -->
+              <div class="diff-section">
+                <div class="diff-header">
+                  <div>
+                    <h4>5. Before vs. After Optimized Schedule</h4>
+                    <p id="chaosExplanation" class="panel-sub"></p>
+                  </div>
+                  <button id="acceptChaosPlanBtn" class="btn btn-primary">
+                    ✓ Accept Revised Plan
+                  </button>
+                </div>
+
+                <div class="diff-columns">
+                  <div class="diff-col diff-before">
+                    <div class="diff-col-head">Original Schedule (Broken by Chaos)</div>
+                    <div id="chaosBeforeList" class="diff-list"></div>
+                  </div>
+                  <div class="diff-col diff-after">
+                    <div class="diff-col-head">AI-Adapted Schedule (Protected)</div>
+                    <div id="chaosAfterList" class="diff-list"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 4: SMART CAPTURE ==================== -->
+      <section id="view-capture" class="view">
+        <div class="capture-grid">
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <h2>Smart Multimodal Task Capture</h2>
+                <p class="panel-sub">Convert messy notes, speech, photos, or documents into structured tasks with dependencies</p>
+              </div>
+              <span class="tag tag-cyan">On-Device + AI Parser</span>
+            </div>
+
+            <div class="capture-mode-tabs">
+              <button class="capture-tab active" data-mode="camera">📷 Camera Scan</button>
+              <button class="capture-tab" data-mode="voice">🎙️ Voice Input</button>
+              <button class="capture-tab" data-mode="doc">📄 Document Upload</button>
+              <button class="capture-tab" data-mode="manual">⌨️ Manual Entry</button>
+            </div>
+
+            <!-- Mode: Camera -->
+            <div id="mode-camera" class="capture-pane active">
+              <div class="camera-stage">
+                <video id="cameraVideo" class="hidden" autoplay playsinline muted></video>
+                <div id="sampleSheetPreview" class="sample-sheet">
+                  <div class="sheet-header">CS-304 ASSIGNMENT HANDOUT • HANDWRITTEN NOTES</div>
+                  <p>"Lab 4: Dynamic Programming Optimizer — Submit PDF by <strong>Wednesday 11:59 PM</strong>. Note: Covers 2 questions from <strong>Thursday Midterm</strong>!"</p>
+                  <div class="scan-laser hidden" id="scanLaser"></div>
+                </div>
+              </div>
+              <div class="capture-btn-row">
+                <button id="enableCameraBtn" class="ghost-btn">Use Live Device Camera</button>
+                <button id="simulateScanBtn" class="btn btn-primary">⚡ Scan &amp; Extract Tasks</button>
+              </div>
+            </div>
+
+            <!-- Mode: Voice -->
+            <div id="mode-voice" class="capture-pane">
+              <div class="voice-stage">
+                <div id="voiceWave" class="voice-wave">
+                  <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                </div>
+                <p id="voiceTranscript" class="voice-transcript">
+                  Tap <strong>Start Microphone</strong> or try the one-click sample voice memo below.
+                </p>
+              </div>
+              <div class="capture-btn-row">
+                <button id="startVoiceBtn" class="ghost-btn">🎙️ Start Live Mic</button>
+                <button id="simulateVoiceBtn" class="btn btn-primary">⚡ Run Sample Voice Note</button>
+              </div>
+            </div>
+
+            <!-- Mode: Document -->
+            <div id="mode-doc" class="capture-pane">
+              <label class="dropzone" for="docFileInput">
+                <input id="docFileInput" type="file" accept=".txt,.md,.pdf,.csv" hidden />
+                <span class="dropzone-icon">📄</span>
+                <strong>Drop syllabus, assignment PDF, or `.txt` notes</strong>
+                <small>Local-first parser extracts deadlines, effort, and dependencies without leaking private text</small>
+              </label>
+              <div class="capture-btn-row">
+                <button id="simulateDocBtn" class="btn btn-primary">⚡ Parse Sample Course Syllabus PDF</button>
+              </div>
+            </div>
+
+            <!-- Mode: Manual -->
+            <div id="mode-manual" class="capture-pane">
+              <div class="form-grid">
+                <label>
+                  Task Name
+                  <input id="manualTitle" type="text" placeholder="e.g., Finalize Slide Deck" />
+                </label>
+                <label>
+                  Deadline Day
+                  <select id="manualDay">
+                    <option value="Today">Today</option>
+                    <option value="Tomorrow" selected>Tomorrow</option>
+                    <option value="Wednesday">Wednesday</option>
+                    <option value="Thursday">Thursday</option>
+                    <option value="Friday">Friday</option>
+                  </select>
+                </label>
+                <label>
+                  Estimated Hours
+                  <input id="manualHours" type="number" min="0.5" max="12" step="0.5" value="2" />
+                </label>
+                <label>
+                  Priority
+                  <select id="manualPriority">
+                    <option value="Critical">Critical</option>
+                    <option value="High" selected>High</option>
+                    <option value="Medium">Medium</option>
+                  </select>
+                </label>
+                <label class="full-span">
+                  Depends On (Optional Prerequisite)
+                  <select id="manualDependsOn">
+                    <option value="">None (Standalone)</option>
+                  </select>
+                </label>
+              </div>
+              <div class="capture-btn-row">
+                <button id="addManualTaskBtn" class="btn btn-primary">Add Task &amp; Re-Analyze Risk</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Structured AI Extraction Preview -->
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <h3>AI Structured Extraction</h3>
+                <p class="panel-sub">Review extracted metadata before committing to schedule</p>
+              </div>
+              <span class="tag tag-est">Explainable</span>
+            </div>
+
+            <div id="extractionPreview" class="extraction-empty">
+              <p>Use Camera Scan, Voice Input, or Document Upload to see BLINDSPOT turn unstructured input into tasks, deadlines, priorities, and inferred dependencies.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Notifications Slide-Over Drawer -->
+  <aside id="notifDrawer" class="notif-drawer hidden" aria-label="Predictive Alerts">
+    <div class="notif-drawer-head">
+      <h3>Predictive Alerts &amp; Triggers</h3>
+      <button id="closeNotifBtn" class="icon-btn" aria-label="Close alerts">✕</button>
+    </div>
+    <div id="notifList" class="notif-list"></div>
+  </aside>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
