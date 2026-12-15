@@ -1,5 +1,5 @@
 # BLINDSPOT — AI-Powered Predictive Productivity Assistant
-
+link: https://radiant-baklava-b3852b.netlify.app/
 **Team:** Pairadox  
 **Track:** Productivity (iQOO Hackathon)  
 **Tagline:** *See what others overlook.*
